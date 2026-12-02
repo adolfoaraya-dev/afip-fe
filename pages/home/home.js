@@ -167,7 +167,7 @@ class HomeController {
             return this.mostrarAlert('La fecha Desde no puede ser mayor que la fecha Hasta', true);
 
         if (moment($('#cbteFch').val(), 'YYYY-MM-DD').isAfter(moment()))
-            return this.mostrarAlert('La fecha del comprobante no puede ser futura', true);
+            return this.mostrarAlert('La fecha de Emisión no puede ser futura', true);
 
         const fechaCbte = moment($('#cbteFch').val(), 'YYYY-MM-DD');
         const fechaVto = moment($('#fchVtoPago').val(), 'YYYY-MM-DD');
@@ -176,8 +176,8 @@ class HomeController {
         if (!fechaVto.isAfter(fechaCbte))
             return this.mostrarAlert('La fecha de vencimiento debe ser mayor a la fecha de comprobante', true);
 
-        if (fechaVto.diff(fchServHasta, 'days') > 60)
-            return this.mostrarAlert('La fecha de vencimiento no puede superar los 60 días desde la fecha servicio hasta', true);
+        // if (fechaVto.diff(fchServHasta, 'days') > 60)
+        //     return this.mostrarAlert('La fecha de vencimiento no puede superar los 60 días desde la fecha servicio hasta', true);
 
         Swal.fire({
             title: 'Consultando CUIT',
